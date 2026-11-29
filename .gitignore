@@ -29,3 +29,9 @@
 sysinfo.txt
 .DS_Store
 Thumbs.db
+
+# Local recordings. The charts can be shared separately.
+/Assets/Resources/IntergalacticBoundFull.wav
+/Assets/Resources/IntergalacticBoundFull.wav.meta
+/Assets/Resources/IntergalacticBoundPreview.wav
+/Assets/Resources/IntergalacticBoundPreview.wav.meta

@@ -53,11 +53,18 @@ public static class VisualPreview
         {
             var menu=(GameObject)game.GetType().GetField("menu",Flags).GetValue(game);
             menu.GetComponentsInChildren<Button>()[2].onClick.Invoke();
+            menu.GetComponentsInChildren<Button>().First(button=>button.name=="Hard").onClick.Invoke();
+            menu.GetComponentsInChildren<Button>().First(button=>button.name=="Orbital").onClick.Invoke();
+            menu.GetComponentsInChildren<Button>().First(button=>button.name=="Play").onClick.Invoke();
+            stage=3;
+        }
+        if(stage==3 && (bool)game.GetType().GetField("playing",Flags).GetValue(game))
+        {
             game.GetType().GetField("autoplay",Flags).SetValue(game,true);
-            began=now; stage=3; nextFrame=0;
+            stage=4; nextFrame=0;
             Debug.Log("ORBIT PREVIEW: level-card click passed.");
         }
-        if(stage==3)
+        if(stage==4)
         {
             float t=(float)(AudioSettings.dspTime-(double)game.GetType().GetField("songStartDSP",Flags).GetValue(game));
             bool capturedShot=false;
@@ -70,7 +77,7 @@ public static class VisualPreview
             }
             if((bool)game.GetType().GetField("finished",Flags).GetValue(game))
             {
-                Capture("orbit-results"); stage=4; began=now;
+                stage=5; began=now;
                 int score=(int)game.GetType().GetField("score",Flags).GetValue(game);
                 int combo=(int)game.GetType().GetField("combo",Flags).GetValue(game);
                 var chart=(IList)game.GetType().GetField("chart",Flags).GetValue(game);
@@ -80,7 +87,11 @@ public static class VisualPreview
                 else Debug.Log("ORBIT PREVIEW PASSED: score="+score+", combo="+combo+", "+frame+" recorded frames.");
             }
         }
-        if(stage==4 && now-began>1)
+        if(stage==5 && now-began>.4)
+        {
+            Capture("orbit-results"); stage=6;
+        }
+        if(stage==6 && now-began>1)
         {
             game.GetType().GetMethod("ShowMenu",Flags).Invoke(game,null);
             SessionState.SetBool("VisualPreview",false); stage=0;

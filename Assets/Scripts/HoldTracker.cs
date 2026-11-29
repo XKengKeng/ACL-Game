@@ -5,10 +5,11 @@ namespace RhythmMilestone
     {
         public enum Result { Waiting, Holding, Complete, Broken }
         public Result State { get; private set; }
-        public readonly float EndTime;
+        public float EndTime { get; private set; }
         public const float ReleaseTolerance = 0.075f;
 
         public HoldTracker(float endTime) { EndTime = endTime; }
+        internal void Reset(float endTime) { EndTime = endTime; State = Result.Waiting; }
         public void Begin() { if (State == Result.Waiting) State = Result.Holding; }
         public Result Tick(float time, bool pressed)
         {

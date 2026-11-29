@@ -12,12 +12,9 @@ namespace RhythmMilestone
         AudioClip backing,calibrationClip;
         float preparedBpm,preparedDuration; bool preparedAdvanced;
         float[] cueTimes=new float[0];
-        AudioSource[] drums;
-        AudioClip click,correct,wrong,hold,kick,snare,hat;
+        AudioClip click,correct,drag,wrong,hold,kick,snare,hat;
         AudioClip[] plucks;
-        int visualPhase=-1;
         double origin;
-        float beat;
         bool running,muted;
         public bool Muted => muted;
 
@@ -25,12 +22,11 @@ namespace RhythmMilestone
         {
             effects=gameObject.AddComponent<AudioSource>(); effects.playOnAwake=false;
             music=gameObject.AddComponent<AudioSource>(); music.playOnAwake=false; music.spatialBlend=0;
-            drums=new AudioSource[16];
-            for(int i=0;i<drums.Length;i++) { drums[i]=gameObject.AddComponent<AudioSource>(); drums[i].playOnAwake=false; }
-            click=Tone("Click",.045f,1300,600,.25f);
-            correct=Tone("Correct",.10f,880,1320,.22f);
-            wrong=Tone("Wrong",.16f,180,65,.23f);
-            hold=Tone("Hold complete",.18f,660,1320,.23f);
+            click=Crystal("Crystal tick",.055f,1567.98,.19,.012,0);
+            correct=HitSound(NoteGesture.Tap);
+            drag=HitSound(NoteGesture.Drag);
+            hold=HitSound(NoteGesture.Hold);
+            wrong=Tone("Muted miss",.075f,185,105,.13f);
             kick=Drum("Kick",.24f,0); snare=Drum("Snare",.13f,1); hat=Drum("Hi hat",.045f,2);
             float[] notes={130.81f,155.56f,196f,233.08f}; plucks=new AudioClip[4];
             for(int i=0;i<4;i++) plucks[i]=Tone("Orbit pluck "+i,.24f,notes[i],notes[i],.22f);
@@ -47,12 +43,13 @@ namespace RhythmMilestone
             for(int i=0;i<tones.Length;i++) tones[i]=BeatTrack.Read(plucks[i]);
             backing=Clip("Sample aligned backing",BeatTrack.Render(bpm,duration,advanced,BeatTrack.Read(kick),BeatTrack.Read(snare),BeatTrack.Read(hat),tones,BeatTrack.Read(click),cueTimes));
         }
-        public void Begin(double dspOrigin,float bpm)
+        public void Begin(double dspOrigin,float bpm,AudioClip song=null)
         {
-            Stop(); origin=dspOrigin; beat=60/bpm; running=true;
-            if(backing==null) Prepare(bpm,60,false,new float[0]);
-            running=true; music.clip=backing; music.loop=false; music.mute=muted;
-            music.PlayScheduled(dspOrigin);
+            Stop();
+            if(song==null && backing==null) Prepare(bpm,60,false,new float[0]);
+            origin=dspOrigin;
+            running=true; music.clip=song!=null?song:backing; music.loop=false; music.mute=muted;
+            music.PlayScheduled(origin);
         }
         public double BeginCalibration()
         {
@@ -67,17 +64,48 @@ namespace RhythmMilestone
             double start=AudioSettings.dspTime+.6; music.PlayScheduled(start); return start;
         }
         public void Stop()
-        { running=false; if(music!=null) music.Stop(); if(drums!=null) foreach(var source in drums) source.Stop(); if(effects!=null) effects.Stop(); }
+        { running=false; if(music!=null) music.Stop(); if(effects!=null) effects.Stop(); }
         public void ToggleMute()
         {
             muted=!muted; effects.mute=muted; music.mute=muted;
-            foreach(var source in drums) source.mute=muted;
         }
         public void Click() { Play(click); }
-        public void Correct(bool tail=false) { Play(tail?hold:correct); }
+        public void Hit(NoteGesture gesture, bool released, int points)
+        {
+            var clip = released ? hold : gesture == NoteGesture.Drag ? drag : correct;
+            Play(clip, points >= 1000 ? 1f : points >= 650 ? .85f : .65f);
+        }
         public void Wrong() { Play(wrong); }
-        public void SetVisualPhase(int phase) { visualPhase=phase; }
-        void Play(AudioClip clip) { if(Application.isPlaying && !muted) effects.PlayOneShot(clip); }
+        void Play(AudioClip clip, float gain = 1f) { if(Application.isPlaying && !muted) effects.PlayOneShot(clip, gain); }
+
+        static AudioClip HitSound(NoteGesture gesture)
+        {
+            if (gesture==NoteGesture.Hold) return Crystal("Crystal release",.145f,1396.91,.30,.034,.13);
+            if (gesture==NoteGesture.Drag) return Crystal("Crystal glide",.095f,1318.51,.24,.023,.025);
+            return Crystal("Crystal tap",.085f,1174.66,.32,.018,0);
+        }
+
+        static AudioClip Crystal(string name,float seconds,double pitch,double volume,double decay,double shimmer)
+        {
+            var samples = new float[BeatTrack.SampleIndex(seconds)];
+            for (int i = 0; i < samples.Length; i++)
+            {
+                double t = (double)i / Rate;
+                double phase = 2 * Math.PI * pitch * t;
+                double attack = 1 - Math.Exp(-t / .00045);
+                // Inharmonic partials decay at different rates, like struck glass.
+                double sample = .58*Math.Sin(phase)*Math.Exp(-t/decay)
+                    + .23*Math.Sin(phase*2.08)*Math.Exp(-t/(decay*.67))
+                    + .13*Math.Sin(phase*2.91)*Math.Exp(-t/(decay*.4))
+                    + .06*Math.Sin(phase*4.19)*Math.Exp(-t/.004);
+                double tail = Math.Max(0,t-.013);
+                sample += shimmer*Math.Sin(2*Math.PI*pitch*1.5*tail)
+                    *(1-Math.Exp(-tail/.003))*Math.Exp(-tail/.029);
+                double fade = Math.Min(1, (samples.Length - 1 - i) / (Rate * .004));
+                samples[i] = (float)(volume * sample * attack * fade);
+            }
+            return Clip(name,samples);
+        }
         static AudioClip Tone(string name,float seconds,float from,float to,float volume)
         {
             var samples=new float[(int)(seconds*Rate)]; double phase=0;

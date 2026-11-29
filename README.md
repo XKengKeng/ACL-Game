@@ -4,7 +4,7 @@
 
 Pulse tests whether a player can solve a math problem and play its answer on the beat while a song keeps playing. The submission demonstrates three features: synchronized four-lane rhythm play, timed math choices, and an end-of-song answer review.
 
-Download [Pulse-Capstone-Prototype.zip from the capstone release](https://github.com/XKengKeng/ACL-Game/releases/tag/capstone-prototype). Extract the entire ZIP, open `Windows/Pulse.exe`, then choose **Tutorial**. The 64-bit player runs directly with its adjacent data files. The editable Unity project is the folder containing this README. The technical report is `Technical-Documentation.pdf`.
+Download [Pulse-Capstone-Prototype.zip from the latest release](https://github.com/XKengKeng/ACL-Game/releases/latest). Extract the entire ZIP, open `Windows/Pulse.exe`, then choose **Tutorial**. The 64-bit player runs directly with its adjacent data files. The editable Unity project is the folder containing this README. The technical report is `Technical-Documentation.pdf`.
 
 ### Try it in under a minute
 

@@ -88,6 +88,9 @@ namespace RhythmMilestone
             }
             white = MakeTexture(0);
             capsule = MakeTexture(1);
+            buttonSurface = UnityEngine.Sprite.Create(capsule.texture,capsule.rect,new Vector2(.5f,.5f),
+                100,0,SpriteMeshType.FullRect,new Vector4(12,12,12,12));
+            recordSleeve = MakeRecordSleeve();
             glow = MakeTexture(2);
             BuildCamera(); BuildBackground(); BuildLine(); BuildUI();
             sound=gameObject.AddComponent<PulseAudio>();
@@ -308,7 +311,7 @@ namespace RhythmMilestone
             scaler.referenceResolution=new Vector2(1920,1080); scaler.matchWidthOrHeight=.5f;
             MakeButton(obj.transform,"Levels",.035f,.885f,.125f,.955f,new Color(.12f,.24f,.35f),ShowMenu);
             scoreText=MakeText(obj.transform,"",36,TextAnchor.MiddleRight,.78f,.89f,.965f,.96f,Color.white);
-            comboText=MakeText(obj.transform,"",23,TextAnchor.MiddleRight,.78f,.83f,.965f,.89f,new Color(.65f,.8f,.95f));
+            comboText=MakeText(obj.transform,"",23,TextAnchor.MiddleRight,.78f,.83f,.965f,.89f,Lavender);
             feedbackText=MakeText(obj.transform,"",22,TextAnchor.MiddleRight,.72f,.76f,.965f,.82f,Color.white);
             MakeText(obj.transform,"Note speed",18,TextAnchor.MiddleLeft,.035f,.836f,.17f,.878f,HintColor);
             BuildSpeedControl(obj.transform,.035f,.784f,.16f,.835f,out hudSlower,out hudSpeedText,out hudFaster);
@@ -318,8 +321,10 @@ namespace RhythmMilestone
             questionCard.transform.SetParent(obj.transform,false);
             SetRect(questionCard.GetComponent<RectTransform>(),.27f,.85f,.73f,.958f);
             var cardImage=questionCard.GetComponent<Image>();
-            cardImage.color=new Color(.045f,.075f,.12f,.96f);
+            cardImage.color=new Color32(39,37,64,247);
+            cardImage.sprite=buttonSurface; cardImage.type=Image.Type.Sliced;
             cardImage.raycastTarget=false;
+            PanelImage(questionCard.transform,"Question accent",Lavender,.018f,.18f,.024f,.82f);
             questionText=MakeText(questionCard.transform,"",44,TextAnchor.MiddleCenter,0,0,1,1,Color.white);
             questionCard.SetActive(false);
             lessonText=MakeText(obj.transform,"",24,TextAnchor.MiddleCenter,.18f,.035f,.82f,.17f,new Color(.75f,.86f,.96f));
@@ -330,7 +335,7 @@ namespace RhythmMilestone
             var fill=new GameObject("Song Progress",typeof(RectTransform),typeof(Image)); fill.transform.SetParent(track.transform,false);
             SetRect(fill.GetComponent<RectTransform>(),0,0,1,1); progress=fill.GetComponent<Image>();
             progress.sprite=white; progress.type=Image.Type.Filled; progress.fillMethod=Image.FillMethod.Horizontal;
-            progress.fillOrigin=0; progress.color=new Color(.3f,.88f,1);
+            progress.fillOrigin=0; progress.color=Mint;
         }
 
         void BuildMenu()
@@ -342,17 +347,19 @@ namespace RhythmMilestone
             menu.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;
             var scaler=menu.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(1920,1080); scaler.matchWidthOrHeight=.5f;
+            AddWash(menu.transform,Alpha(Lavender,.22f),.29f,.14f,1.33f,1.45f);
             levelList=MenuPanel("Song list");
             var list=levelList.transform;
+            AddWash(list,Alpha(Mint,.14f),-.36f,-.39f,.61f,.91f);
             BuildLevelSelectHeader(list);
-            var one=MakeButton(list,"",.16f,.445f,.49f,.605f,new Color(.06f,.14f,.22f),()=>RequestLevel(0));
-            var two=MakeButton(list,"",.51f,.445f,.84f,.605f,new Color(.14f,.08f,.23f),()=>OpenSetup(1));
-            var three=MakeButton(list,"",.16f,.26f,.49f,.42f,new Color(.19f,.09f,.15f),()=>OpenSetup(2));
-            var four=MakeButton(list,"",.51f,.26f,.84f,.42f,new Color(.06f,.23f,.25f),()=>OpenSetup(IntergalacticLevel));
-            LevelCard(one,"Tutorial","Learn to play",colors[0]);
-            LevelCard(two,"Basic","128 BPM · 2:00",colors[1]);
-            LevelCard(three,"Orbit","144 BPM · 2:00",colors[2]);
-            LevelCard(four,IntergalacticTitle,IntergalacticCardDescription(),new Color(.25f,.92f,.74f));
+            var one=MakeButton(list,"",.16f,.445f,.49f,.605f,new Color32(34,68,71,255),()=>RequestLevel(0));
+            var two=MakeButton(list,"",.51f,.445f,.84f,.605f,new Color32(61,49,88,255),()=>OpenSetup(1));
+            var three=MakeButton(list,"",.16f,.26f,.49f,.42f,new Color32(83,50,62,255),()=>OpenSetup(2));
+            var four=MakeButton(list,"",.51f,.26f,.84f,.42f,new Color32(39,58,83,255),()=>OpenSetup(IntergalacticLevel));
+            LevelCard(one,"Tutorial","Learn to play",SleeveColors[0]);
+            LevelCard(two,"Basic","128 BPM · 2:00",SleeveColors[1]);
+            LevelCard(three,"Orbit","144 BPM · 2:00",SleeveColors[2]);
+            LevelCard(four,IntergalacticTitle,IntergalacticCardDescription(),SleeveColors[3]);
             four.interactable=intergalacticAudio!=null;
             MakeButton(list,"Audio sync",.42f,.12f,.58f,.20f,new Color(.12f,.25f,.31f),OpenCalibration);
             BuildSetup();
@@ -365,6 +372,7 @@ namespace RhythmMilestone
             syncPanel.GetComponent<Canvas>().sortingOrder=20;
             var scaler=syncPanel.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(1920,1080); scaler.matchWidthOrHeight=.5f;
+            AddWash(syncPanel.transform,Alpha(Lavender,.17f),.02f,-.12f,.98f,1.17f);
             MakeText(syncPanel.transform,"AUDIO / VISUAL SYNC",42,TextAnchor.MiddleCenter,.15f,.80f,.85f,.92f,Color.white);
             MakeText(syncPanel.transform,"Follow the clicks and tap SPACE in rhythm 8 times.\nListen to one full bar first; keep tapping with the beat.",27,TextAnchor.MiddleCenter,.1f,.65f,.9f,.80f,new Color(.65f,.8f,.95f));
             var flash=new GameObject("Sync pulse",typeof(RectTransform),typeof(Image)); flash.transform.SetParent(syncPanel.transform,false);
@@ -427,6 +435,7 @@ namespace RhythmMilestone
             var obj=new GameObject(label.Length>0?label:"Level Card",typeof(RectTransform),typeof(Image),typeof(Button));
             obj.transform.SetParent(parent,false); SetRect(obj.GetComponent<RectTransform>(),x1,y1,x2,y2);
             var image=obj.GetComponent<Image>(); image.color=color;
+            image.sprite=buttonSurface; image.type=Image.Type.Sliced;
             var button=obj.GetComponent<Button>(); button.targetGraphic=image;
             var palette=button.colors; palette.highlightedColor=new Color(1.3f,1.3f,1.3f); palette.pressedColor=new Color(.6f,.9f,1);
             button.colors=palette;
@@ -728,7 +737,8 @@ namespace RhythmMilestone
             feedbackText.text="";
             float accuracy=judgments==0?0:100f*earnedPoints/(judgments*1000);
             string rank=accuracy>=98?"S":accuracy>=90?"A":accuracy>=80?"B":"C";
-            resultText.text=$"Rank {rank}\n<size=24>{accuracy:0.0}% accuracy   ·   {maxCombo} best combo\n{correctAnswers} / {questions.Count} math answers correct</size>";
+            rankLetter.text=rank;
+            resultText.text=$"{accuracy:0.0}% accuracy\n<size=24>{maxCombo} best combo\n{correctAnswers} / {questions.Count} math answers correct</size>";
             RevealResults();
         }
 

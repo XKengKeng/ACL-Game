@@ -20,7 +20,8 @@ namespace RhythmMilestone
         CanvasGroup levelHeading, setupMotion, resultsGroup, loadingGroup;
         Button setupPlay;
         GameObject resultSummary, answerReview;
-        Text reviewPosition, reviewPrompt, reviewChoice, reviewSolution;
+        Text rankLetter, reviewPosition, reviewPrompt, reviewChoice, reviewSolution;
+        Sprite buttonSurface, recordSleeve;
         Button previousAnswer, nextAnswer;
         int reviewIndex;
         RectTransform[] menuNotes, loadingNotes;
@@ -31,8 +32,43 @@ namespace RhythmMilestone
         float loadingTarget, loadingFadeAt;
         bool fadingLoading;
 
-        static readonly Color LoadingBackground = new Color(.019f, .028f, .067f);
-        static readonly Color Mint = new Color(.29f, .94f, .82f);
+        static readonly Color LoadingBackground = new Color32(17, 20, 43, 255);
+        static readonly Color Mint = new Color32(134, 225, 204, 255);
+        static readonly Color Lavender = new Color32(196, 181, 243, 255);
+        static readonly Color Peach = new Color32(247, 178, 150, 255);
+        static readonly Color[] SleeveColors = { Mint, Lavender, Peach, new Color32(147,194,234,255) };
+
+        void AddWash(Transform parent,Color color,float x1,float y1,float x2,float y2)
+        {
+            PanelImage(parent,"Soft light",color,x1,y1,x2,y2).sprite=glow;
+        }
+
+        // One shared print, tinted like a different sleeve for each song.
+        static Sprite MakeRecordSleeve()
+        {
+            const int size=192;
+            var texture=new Texture2D(size,size,TextureFormat.RGBA32,true);
+            texture.name="Record sleeve print";
+            texture.wrapMode=TextureWrapMode.Clamp;
+            texture.filterMode=FilterMode.Trilinear;
+            var pixels=new Color32[size*size];
+            for(int y=0;y<size;y++)
+            for(int x=0;x<size;x++)
+            {
+                float dx=(x+.5f)/size-.5f, dy=(y+.5f)/size-.5f;
+                float r=Mathf.Sqrt(dx*dx+dy*dy);
+                float paper=.78f+.16f*(dy-dx);
+                float shine=Mathf.Pow(Mathf.Abs((dx*.69f+dy*.72f)/Mathf.Max(r,.001f)),7);
+                float vinyl=.13f+.32f*shine+.065f*(1+Mathf.Cos(r*280));
+                float print=Mathf.Lerp(vinyl,paper,Mathf.InverseLerp(.407f,.414f,r));
+                print=Mathf.Lerp(.93f,print,Mathf.InverseLerp(.123f,.130f,r));
+                print=Mathf.Lerp(.16f,print,Mathf.InverseLerp(.016f,.022f,r));
+                pixels[y*size+x]=new Color(print,print,Mathf.Min(1,print+.035f));
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(true,true);
+            return UnityEngine.Sprite.Create(texture,new Rect(0,0,size,size),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect);
+        }
 
         static string LevelTitle(int level)
         {
@@ -50,7 +86,7 @@ namespace RhythmMilestone
             var heading = PanelImage(parent, "Level heading", Color.clear, .16f,.645f,.84f,.90f);
             levelHeading = heading.gameObject.AddComponent<CanvasGroup>();
             MakeText(heading.transform, "Pulse", 100, TextAnchor.MiddleLeft, 0,.34f,.66f,.98f,Color.white);
-            MakeText(heading.transform, "Choose a level", 27, TextAnchor.MiddleLeft, 0,.025f,.64f,.34f,HintColor);
+            MakeText(heading.transform, "Choose a level", 27, TextAnchor.MiddleLeft, 0,.025f,.64f,.34f,Mint);
             PanelImage(heading.transform, "Title accent", Mint, 0,0,.07f,.011f);
             menuNotes = BuildLaneMotif(heading.transform, .76f,.07f,.99f,.92f);
         }
@@ -58,23 +94,17 @@ namespace RhythmMilestone
         void LevelCard(Button button, string title, string description, Color color)
         {
             Transform parent = button.transform;
-            var shade = PanelImage(parent,"Card glow",Alpha(color,.18f),.36f,0,1,1);
-            shade.sprite = glow;
-            var accent = PanelImage(parent,"Card accent",Alpha(color,.74f),0,0,.012f,1);
-            PanelImage(parent,"Card lower edge",Alpha(color,.23f),.012f,0,1,.012f);
-            MakeText(parent,title,36,TextAnchor.MiddleLeft,.065f,.43f,.83f,.86f,Color.white);
-            var detail = MakeText(parent,description,21,TextAnchor.MiddleLeft,.065f,.15f,.83f,.46f,HintColor);
+            AddWash(parent,Alpha(color,.20f),.02f,0,.98f,1);
+            var artwork=PanelImage(parent,"Record sleeve",color,.025f,.11f,.265f,.89f);
+            artwork.sprite=recordSleeve;
+            artwork.preserveAspect=true;
+            var accent = PanelImage(parent,"Card accent",Alpha(color,.74f),.30f,.19f,.36f,.205f);
+            MakeText(parent,title,36,TextAnchor.MiddleLeft,.30f,.49f,.97f,.86f,Color.white);
+            var detail = MakeText(parent,description,21,TextAnchor.MiddleLeft,.30f,.235f,.96f,.51f,Color.Lerp(color,Color.white,.45f));
             detail.resizeTextForBestFit = true;
+            detail.horizontalOverflow = HorizontalWrapMode.Wrap;
             detail.resizeTextMinSize = 16;
             detail.resizeTextMaxSize = 21;
-
-            for (int lane = 0; lane < 4; lane++)
-            {
-                float x = .848f + lane * .031f;
-                float height = .16f + ((lane + 2 * levelCards.Count) % 4) * .09f;
-                PanelImage(parent,"Card lane",Alpha(color,.16f),x,.20f,x+.004f,.79f);
-                PanelImage(parent,"Card note",Alpha(color,.69f),x-.006f,height+.14f,x+.011f,height+.18f);
-            }
             levelCards.Add(new CardMotion {
                 Button=button, Group=button.gameObject.AddComponent<CanvasGroup>(), Accent=accent
             });
@@ -184,8 +214,12 @@ namespace RhythmMilestone
             resultsGroup = layer.gameObject.AddComponent<CanvasGroup>();
             var card = PanelImage(layer.transform,"Rank panel",PanelColor,.23f,.20f,.77f,.72f);
             resultSummary = card.gameObject;
-            PanelImage(card.transform,"Rank accent",Mint,0,.992f,1,1);
-            resultText = MakeText(card.transform,"",42,TextAnchor.MiddleCenter,.06f,.43f,.94f,.93f,Color.white);
+            AddWash(card.transform,Alpha(Lavender,.18f),0,.02f,.98f,.99f);
+            PanelImage(card.transform,"Rank accent",Lavender,0,.992f,1,1);
+            var rankTile=PanelImage(card.transform,"Rank tile",new Color32(62,53,91,255),.12f,.49f,.35f,.88f);
+            MakeText(rankTile.transform,"Rank",22,TextAnchor.MiddleCenter,0,.71f,1,.96f,Lavender);
+            rankLetter=MakeText(rankTile.transform,"",86,TextAnchor.MiddleCenter,0,.03f,1,.75f,Color.white);
+            resultText = MakeText(card.transform,"",32,TextAnchor.MiddleLeft,.40f,.46f,.96f,.91f,Color.white);
             resultButtons = new GameObject("Result Actions",typeof(RectTransform));
             resultButtons.transform.SetParent(card.transform,false);
             SetRect(resultButtons.GetComponent<RectTransform>(),0,0,1,1);
@@ -194,10 +228,12 @@ namespace RhythmMilestone
             MakeButton(resultButtons.transform,"Level select",.52f,.08f,.88f,.22f,new Color(.2f,.16f,.35f),ShowMenu);
             var review = PanelImage(layer.transform,"Answer review",PanelColor,.20f,.17f,.80f,.79f);
             answerReview = review.gameObject;
+            AddWash(review.transform,Alpha(Mint,.11f),.02f,.03f,.98f,.99f);
             PanelImage(review.transform,"Review accent",Mint,0,.99f,1,1);
             reviewPosition = MakeText(review.transform,"",24,TextAnchor.MiddleLeft,.07f,.81f,.93f,.94f,Mint);
             reviewPrompt = MakeText(review.transform,"",36,TextAnchor.MiddleLeft,.07f,.58f,.93f,.82f,Color.white);
-            reviewChoice = MakeText(review.transform,"",26,TextAnchor.MiddleLeft,.07f,.46f,.93f,.57f,Color.white);
+            PanelImage(review.transform,"Answer band",new Color32(44,51,78,255),.07f,.46f,.93f,.57f);
+            reviewChoice = MakeText(review.transform,"",26,TextAnchor.MiddleLeft,.09f,.46f,.91f,.57f,Color.white);
             reviewSolution = MakeText(review.transform,"",25,TextAnchor.MiddleLeft,.07f,.25f,.93f,.45f,HintColor);
             reviewPrompt.horizontalOverflow = reviewSolution.horizontalOverflow = HorizontalWrapMode.Wrap;
             previousAnswer = MakeButton(review.transform,"Previous",.07f,.07f,.31f,.21f,InactiveColor,()=>ShowAnswer(reviewIndex-1));
@@ -263,7 +299,7 @@ namespace RhythmMilestone
                     float entrance = Entrance(age-i*.045f,.32f);
                     float focused = IsFocused(card.Button) ? 1 : 0;
                     card.Focus = Mathf.Lerp(card.Focus,focused,blend);
-                    card.Group.alpha = entrance;
+                    card.Group.alpha = entrance * (card.Button.interactable ? 1 : .65f);
                     rect.anchoredPosition = reducedMotion ? Vector2.zero :
                         Vector2.up*(-28*(1-entrance)+card.Focus*6);
                     rect.localScale = Vector3.one*(reducedMotion ? 1 : 1+.018f*card.Focus);
@@ -298,15 +334,15 @@ namespace RhythmMilestone
         {
             int difficulty = (int)songRhythm[setupLevel-1];
             bool rotates = songOrbital[setupLevel-1];
-            TintChoice(standardButton,!rotates,blend);
-            TintChoice(orbitalButton,rotates,blend);
-            for (int i=0;i<rhythmButtons.Length;i++) TintChoice(rhythmButtons[i],i==difficulty,blend);
-            for (int i=0;i<subjectButtons.Length;i++) TintChoice(subjectButtons[i],i==(int)subject,blend);
+            TintChoice(standardButton,!rotates,RhythmSelection,blend);
+            TintChoice(orbitalButton,rotates,RhythmSelection,blend);
+            for (int i=0;i<rhythmButtons.Length;i++) TintChoice(rhythmButtons[i],i==difficulty,RhythmSelection,blend);
+            for (int i=0;i<subjectButtons.Length;i++) TintChoice(subjectButtons[i],i==(int)subject,SelectedColor,blend);
         }
 
-        static void TintChoice(Button button, bool selected, float blend)
+        static void TintChoice(Button button, bool selected, Color active, float blend)
         {
-            button.image.color = Color.Lerp(button.image.color,selected ? SelectedColor : InactiveColor,blend);
+            button.image.color = Color.Lerp(button.image.color,selected ? active : InactiveColor,blend);
         }
 
         float Entrance(float age, float duration) =>

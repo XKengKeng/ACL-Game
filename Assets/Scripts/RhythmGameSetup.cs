@@ -25,10 +25,11 @@ namespace RhythmMilestone
         MathSubject subject;
         int setupLevel;
 
-        static readonly Color PanelColor = new Color(.045f,.070f,.115f);
-        static readonly Color InactiveColor = new Color(.11f,.16f,.23f);
-        static readonly Color SelectedColor = new Color(.10f,.36f,.44f);
-        static readonly Color HintColor = new Color(.70f,.80f,.88f);
+        static readonly Color PanelColor = new Color32(29,32,54,255);
+        static readonly Color InactiveColor = new Color32(53,59,82,255);
+        static readonly Color SelectedColor = new Color32(41,102,101,255);
+        static readonly Color RhythmSelection = new Color32(92,75,132,255);
+        static readonly Color HintColor = new Color32(200,205,222,255);
         static readonly string[] RhythmHints = {
             "Spaced single taps.",
             "Quarter notes, holds and offbeat taps.",
@@ -65,10 +66,11 @@ namespace RhythmMilestone
             setupPanel = MenuPanel("Level setup");
             var card = PanelImage(setupPanel.transform, "Settings", PanelColor, .17f,.075f,.83f,.925f).transform;
             setupMotion=card.gameObject.AddComponent<CanvasGroup>();
-            PanelImage(card,"Header rule",new Color(.28f,.79f,.87f,.65f),.075f,.832f,.925f,.835f);
+            PanelImage(card,"Song header",new Color32(45,43,71,255),0,.836f,1,1);
+            PanelImage(card,"Header rule",Alpha(Lavender,.53f),0,.832f,1,.836f);
             setupTitle = MakeText(card,"",52,TextAnchor.MiddleLeft,.075f,.84f,.72f,.965f,Color.white);
             MakeButton(card,"Back",.79f,.865f,.925f,.935f,InactiveColor,ShowMenu);
-            MakeText(card,"Rhythm difficulty",28,TextAnchor.MiddleLeft,.075f,.775f,.925f,.84f,Color.white);
+            MakeText(card,"Rhythm difficulty",28,TextAnchor.MiddleLeft,.075f,.775f,.925f,.84f,Lavender);
             for (int i = 0; i < rhythmButtons.Length; i++)
             {
                 var choice = (RhythmDifficulty)i;
@@ -84,7 +86,7 @@ namespace RhythmMilestone
             orbitalButton = MakeButton(card,"Orbital",.285f,.485f,.485f,.56f,InactiveColor,() => SetOrbital(true));
             MakeText(card,"Note speed",26,TextAnchor.MiddleLeft,.56f,.56f,.925f,.63f,Color.white);
             BuildSpeedControl(card,.56f,.485f,.925f,.56f,out setupSlower,out setupSpeedText,out setupFaster);
-            MakeText(card,"Math subject",28,TextAnchor.MiddleLeft,.075f,.40f,.925f,.475f,Color.white);
+            MakeText(card,"Math subject",28,TextAnchor.MiddleLeft,.075f,.40f,.925f,.475f,Mint);
             for (int i = 0; i < subjectButtons.Length; i++)
             {
                 var choice = (MathSubject)i;
@@ -113,7 +115,7 @@ namespace RhythmMilestone
             slider.maxValue = 2;
             slider.wholeNumbers = true;
             var rail = PanelImage(area.transform,"Rail",InactiveColor,.013f,.43f,.987f,.57f);
-            var fill = PanelImage(rail.transform,"Progress",new Color(.27f,.79f,.85f),0,0,1,1);
+            var fill = PanelImage(rail.transform,"Progress",Mint,0,0,1,1);
             var handleArea = PanelImage(area.transform,"Handle area",Color.clear,.013f,0,.987f,1);
             var handle = PanelImage(handleArea.transform,"Handle",Color.white,0,.19f,0,.81f);
             handle.rectTransform.sizeDelta = new Vector2(18,0);
@@ -171,6 +173,7 @@ namespace RhythmMilestone
         void RefreshSetup()
         {
             setupTitle.text = LevelTitle(setupLevel);
+            setupTitle.color = SleeveColors[setupLevel];
             int difficulty = (int)songRhythm[setupLevel-1];
             int field = (int)subject;
             int comfort = comfortBySubject[field];

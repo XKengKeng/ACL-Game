@@ -499,3 +499,502 @@ ID,Category,Difficulty,Question,CorrectAnswer
 498,Linear Equation,Hard,14x + (25) = -129,-11
 499,Linear Equation,Medium,11x + (-7) = 4,1
 500,Linear Equation,Medium,8x + (-25) = 31,7
+501,Linear Equation,Easy,3x + (-24) = -24,0
+502,Linear Equation,Medium,9x + (12) = 138,14
+503,Linear Equation,Hard,15x + (17) = 47,2
+504,Arithmetic,Easy,12 + 17 = ?,29
+505,Arithmetic,Medium,3 * 7 = ?,21
+506,Arithmetic,Hard,(48 / 12 + 10) * 12 = ?,168
+507,Geometry,Easy,Rectangle sides are 2 and 13. Find its perimeter.,30
+508,Geometry,Medium,Triangle base is 26 and height is 26. Find its area.,338
+509,Geometry,Hard,A trapezoid has parallel sides 30 and 38. Its height is 16. Find its area.,544
+510,Probability,Easy,A bag has 39 red and 61 blue marbles. What percent chance is one draw red?,39
+511,Probability,Medium,A bag has 2 red and 8 blue marbles. In 50 draws with replacement how many reds are expected?,10
+512,Probability,Hard,Two bags of 10 marbles have 9 and 9 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,81
+513,Statistics,Easy,Find the range of 13 / 7 / 15.,8
+514,Statistics,Medium,Find the mean of 26 / 12 / 19.,19
+515,Statistics,Hard,Four values have mean 10. Three are 9 / 12 / 10. Find the fourth.,9
+516,Number Theory,Easy,Find the remainder when 106 is divided by 10.,6
+517,Number Theory,Medium,Find the GCD of 25 and 30.,5
+518,Number Theory,Hard,Find the LCM of 45 and 54.,270
+519,Sequences,Easy,Next arithmetic term: 12 / 18 / 24 / ?,30
+520,Sequences,Medium,Next geometric term: 3 / 9 / 27 / ?,81
+521,Sequences,Hard,Sum the first 12 arithmetic terms: 3 / 11 / 19 / ...,564
+522,Linear Equation,Easy,3x + (4) = 58,18
+523,Linear Equation,Medium,11x + (1) = 89,8
+524,Linear Equation,Hard,20x + (26) = 326,15
+525,Arithmetic,Easy,4 + 20 = ?,24
+526,Arithmetic,Medium,2 * 4 = ?,8
+527,Arithmetic,Hard,(14 / 2 + 2) * 2 = ?,18
+528,Geometry,Easy,Rectangle sides are 5 and 18. Find its perimeter.,46
+529,Geometry,Medium,Triangle base is 46 and height is 23. Find its area.,529
+530,Geometry,Hard,A trapezoid has parallel sides 20 and 50. Its height is 60. Find its area.,2100
+531,Probability,Easy,A bag has 7 red and 93 blue marbles. What percent chance is one draw red?,7
+532,Probability,Medium,A bag has 6 red and 4 blue marbles. In 120 draws with replacement how many reds are expected?,72
+533,Probability,Hard,Two bags of 10 marbles have 2 and 4 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,8
+534,Statistics,Easy,Find the range of 32 / 23 / 38.,15
+535,Statistics,Medium,Find the mean of 18 / 14 / 16.,16
+536,Statistics,Hard,Four values have mean 14. Three are 4 / 23 / 14. Find the fourth.,15
+537,Number Theory,Easy,Find the remainder when 274 is divided by 11.,10
+538,Number Theory,Medium,Find the GCD of 99 and 110.,11
+539,Number Theory,Hard,Find the LCM of 21 and 24.,168
+540,Sequences,Easy,Next arithmetic term: 13 / 21 / 29 / ?,37
+541,Sequences,Medium,Next geometric term: 15 / 120 / 960 / ?,7680
+542,Sequences,Hard,Sum the first 6 arithmetic terms: 20 / 27 / 34 / ...,225
+543,Linear Equation,Easy,1x + (18) = 13,-5
+544,Linear Equation,Medium,7x + (-9) = -16,-1
+545,Linear Equation,Hard,14x + (-19) = 51,5
+546,Arithmetic,Easy,16 + 16 = ?,32
+547,Arithmetic,Medium,2 * 2 = ?,4
+548,Arithmetic,Hard,(63 / 9 + 9) * 9 = ?,144
+549,Geometry,Easy,Rectangle sides are 16 and 29. Find its perimeter.,90
+550,Geometry,Medium,Triangle base is 16 and height is 25. Find its area.,200
+551,Geometry,Hard,A trapezoid has parallel sides 21 and 42. Its height is 42. Find its area.,1323
+552,Probability,Easy,A bag has 29 red and 71 blue marbles. What percent chance is one draw red?,29
+553,Probability,Medium,A bag has 8 red and 2 blue marbles. In 20 draws with replacement how many reds are expected?,16
+554,Probability,Hard,Two bags of 10 marbles have 3 and 4 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,12
+555,Statistics,Easy,Find the range of 17 / 10 / 25.,15
+556,Statistics,Medium,Find the mean of 22 / 2 / 12.,12
+557,Statistics,Hard,Four values have mean 13. Three are 4 / 16 / 13. Find the fourth.,19
+558,Number Theory,Easy,Find the remainder when 116 is divided by 6.,2
+559,Number Theory,Medium,Find the GCD of 350 and 375.,25
+560,Number Theory,Hard,Find the LCM of 60 and 72.,360
+561,Sequences,Easy,Next arithmetic term: 2 / 7 / 12 / ?,17
+562,Sequences,Medium,Next geometric term: 3 / 24 / 192 / ?,1536
+563,Sequences,Hard,Sum the first 15 arithmetic terms: 10 / 14 / 18 / ...,570
+564,Linear Equation,Easy,5x + (-27) = -62,-7
+565,Linear Equation,Medium,12x + (-25) = 191,18
+566,Linear Equation,Hard,18x + (-19) = -73,-3
+567,Arithmetic,Easy,3 + 13 = ?,16
+568,Arithmetic,Medium,6 * 8 = ?,48
+569,Arithmetic,Hard,(182 / 13 + 7) * 13 = ?,273
+570,Geometry,Easy,Rectangle sides are 5 and 12. Find its perimeter.,34
+571,Geometry,Medium,Triangle base is 34 and height is 23. Find its area.,391
+572,Geometry,Hard,A trapezoid has parallel sides 28 and 37. Its height is 18. Find its area.,585
+573,Probability,Easy,A bag has 14 red and 86 blue marbles. What percent chance is one draw red?,14
+574,Probability,Medium,A bag has 8 red and 2 blue marbles. In 40 draws with replacement how many reds are expected?,32
+575,Probability,Hard,Two bags of 10 marbles have 1 and 6 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,6
+576,Statistics,Easy,Find the range of 21 / 14 / 27.,13
+577,Statistics,Medium,Find the mean of 22 / 8 / 15.,15
+578,Statistics,Hard,Four values have mean 27. Three are 21 / 33 / 27. Find the fourth.,27
+579,Number Theory,Easy,Find the remainder when 46 is divided by 12.,10
+580,Number Theory,Medium,Find the GCD of 125 and 150.,25
+581,Number Theory,Hard,Find the LCM of 108 and 126.,756
+582,Sequences,Easy,Next arithmetic term: 11 / 14 / 17 / ?,20
+583,Sequences,Medium,Next geometric term: 15 / 105 / 735 / ?,5145
+584,Sequences,Hard,Sum the first 8 arithmetic terms: 10 / 13 / 16 / ...,164
+585,Linear Equation,Easy,4x + (-13) = -85,-18
+586,Linear Equation,Medium,11x + (-6) = -171,-15
+587,Linear Equation,Hard,14x + (-18) = -74,-4
+588,Arithmetic,Easy,3 + 11 = ?,14
+589,Arithmetic,Medium,9 * 10 = ?,90
+590,Arithmetic,Hard,(63 / 9 + 4) * 9 = ?,99
+591,Geometry,Easy,Rectangle sides are 14 and 25. Find its perimeter.,78
+592,Geometry,Medium,Triangle base is 40 and height is 8. Find its area.,160
+593,Geometry,Hard,A trapezoid has parallel sides 20 and 23. Its height is 6. Find its area.,129
+594,Probability,Easy,A bag has 18 red and 82 blue marbles. What percent chance is one draw red?,18
+595,Probability,Medium,A bag has 6 red and 4 blue marbles. In 60 draws with replacement how many reds are expected?,36
+596,Probability,Hard,Two bags of 10 marbles have 7 and 8 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,56
+597,Statistics,Easy,Find the range of 37 / 29 / 40.,11
+598,Statistics,Medium,Find the mean of 16 / 2 / 9.,9
+599,Statistics,Hard,Four values have mean 30. Three are 23 / 34 / 30. Find the fourth.,33
+600,Number Theory,Easy,Find the remainder when 399 is divided by 20.,19
+601,Number Theory,Medium,Find the GCD of 49 and 56.,7
+602,Number Theory,Hard,Find the LCM of 152 and 171.,1368
+603,Sequences,Easy,Next arithmetic term: 5 / 7 / 9 / ?,11
+604,Sequences,Medium,Next geometric term: 15 / 60 / 240 / ?,960
+605,Sequences,Hard,Sum the first 8 arithmetic terms: 15 / 18 / 21 / ...,204
+606,Linear Equation,Easy,5x + (-29) = -109,-16
+607,Linear Equation,Medium,12x + (11) = -205,-18
+608,Linear Equation,Hard,16x + (-21) = 235,16
+609,Arithmetic,Easy,7 + 11 = ?,18
+610,Arithmetic,Medium,5 * 15 = ?,75
+611,Arithmetic,Hard,(144 / 16 + 12) * 16 = ?,336
+612,Geometry,Easy,Rectangle sides are 18 and 23. Find its perimeter.,82
+613,Geometry,Medium,Triangle base is 8 and height is 14. Find its area.,56
+614,Geometry,Hard,A trapezoid has parallel sides 12 and 33. Its height is 42. Find its area.,945
+615,Probability,Easy,A bag has 86 red and 14 blue marbles. What percent chance is one draw red?,86
+616,Probability,Medium,A bag has 7 red and 3 blue marbles. In 100 draws with replacement how many reds are expected?,70
+617,Probability,Hard,Two bags of 10 marbles have 3 and 8 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,24
+618,Statistics,Easy,Find the range of 15 / 5 / 24.,19
+619,Statistics,Medium,Find the mean of 15 / -5 / 5.,5
+620,Statistics,Hard,Four values have mean 14. Three are 12 / 17 / 14. Find the fourth.,13
+621,Number Theory,Easy,Find the remainder when 153 is divided by 5.,3
+622,Number Theory,Medium,Find the GCD of 416 and 442.,26
+623,Number Theory,Hard,Find the LCM of 232 and 261.,2088
+624,Sequences,Easy,Next arithmetic term: 3 / 9 / 15 / ?,21
+625,Sequences,Medium,Next geometric term: 6 / 24 / 96 / ?,384
+626,Sequences,Hard,Sum the first 14 arithmetic terms: 15 / 22 / 29 / ...,847
+627,Linear Equation,Easy,3x + (16) = 34,6
+628,Linear Equation,Medium,7x + (-5) = -47,-6
+629,Linear Equation,Hard,15x + (27) = 72,3
+630,Arithmetic,Easy,4 + 19 = ?,23
+631,Arithmetic,Medium,7 * 8 = ?,56
+632,Arithmetic,Hard,(300 / 20 + 12) * 20 = ?,540
+633,Geometry,Easy,Rectangle sides are 22 and 29. Find its perimeter.,102
+634,Geometry,Medium,Triangle base is 12 and height is 14. Find its area.,84
+635,Geometry,Hard,A trapezoid has parallel sides 13 and 40. Its height is 54. Find its area.,1431
+636,Probability,Easy,A bag has 81 red and 19 blue marbles. What percent chance is one draw red?,81
+637,Probability,Medium,A bag has 1 red and 9 blue marbles. In 80 draws with replacement how many reds are expected?,8
+638,Probability,Hard,Two bags of 10 marbles have 1 and 2 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,2
+639,Statistics,Easy,Find the range of 21 / 19 / 23.,4
+640,Statistics,Medium,Find the mean of 19 / 5 / 12.,12
+641,Statistics,Hard,Four values have mean 20. Three are 17 / 29 / 20. Find the fourth.,14
+642,Number Theory,Easy,Find the remainder when 137 is divided by 7.,4
+643,Number Theory,Medium,Find the GCD of 308 and 336.,28
+644,Number Theory,Hard,Find the LCM of 52 and 65.,260
+645,Sequences,Easy,Next arithmetic term: 5 / 11 / 17 / ?,23
+646,Sequences,Medium,Next geometric term: 11 / 66 / 396 / ?,2376
+647,Sequences,Hard,Sum the first 13 arithmetic terms: 19 / 27 / 35 / ...,871
+648,Linear Equation,Easy,4x + (1) = 49,12
+649,Linear Equation,Medium,8x + (19) = -133,-19
+650,Linear Equation,Hard,16x + (2) = 242,15
+651,Arithmetic,Easy,8 + 13 = ?,21
+652,Arithmetic,Medium,8 * 9 = ?,72
+653,Arithmetic,Hard,(160 / 20 + 7) * 20 = ?,300
+654,Geometry,Easy,Rectangle sides are 8 and 16. Find its perimeter.,48
+655,Geometry,Medium,Triangle base is 36 and height is 16. Find its area.,288
+656,Geometry,Hard,A trapezoid has parallel sides 11 and 13. Its height is 4. Find its area.,48
+657,Probability,Easy,A bag has 80 red and 20 blue marbles. What percent chance is one draw red?,80
+658,Probability,Medium,A bag has 6 red and 4 blue marbles. In 20 draws with replacement how many reds are expected?,12
+659,Probability,Hard,Two bags of 10 marbles have 8 and 9 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,72
+660,Statistics,Easy,Find the range of 11 / 6 / 21.,15
+661,Statistics,Medium,Find the mean of 29 / 25 / 27.,27
+662,Statistics,Hard,Four values have mean 11. Three are 2 / 14 / 11. Find the fourth.,17
+663,Number Theory,Easy,Find the remainder when 44 is divided by 2.,0
+664,Number Theory,Medium,Find the GCD of 160 and 176.,16
+665,Number Theory,Hard,Find the LCM of 456 and 480.,9120
+666,Sequences,Easy,Next arithmetic term: 19 / 21 / 23 / ?,25
+667,Sequences,Medium,Next geometric term: 13 / 65 / 325 / ?,1625
+668,Sequences,Hard,Sum the first 8 arithmetic terms: 16 / 22 / 28 / ...,296
+669,Linear Equation,Easy,2x + (1) = 25,12
+670,Linear Equation,Medium,9x + (-27) = -36,-1
+671,Linear Equation,Hard,14x + (-7) = -147,-10
+672,Arithmetic,Easy,19 + 19 = ?,38
+673,Arithmetic,Medium,4 * 5 = ?,20
+674,Arithmetic,Hard,(150 / 10 + 6) * 10 = ?,210
+675,Geometry,Easy,Rectangle sides are 9 and 20. Find its perimeter.,58
+676,Geometry,Medium,Triangle base is 46 and height is 4. Find its area.,92
+677,Geometry,Hard,A trapezoid has parallel sides 23 and 43. Its height is 40. Find its area.,1320
+678,Probability,Easy,A bag has 27 red and 73 blue marbles. What percent chance is one draw red?,27
+679,Probability,Medium,A bag has 9 red and 1 blue marbles. In 120 draws with replacement how many reds are expected?,108
+680,Probability,Hard,Two bags of 10 marbles have 3 and 7 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,21
+681,Statistics,Easy,Find the range of 31 / 29 / 35.,6
+682,Statistics,Medium,Find the mean of 14 / 10 / 12.,12
+683,Statistics,Hard,Four values have mean 27. Three are 17 / 35 / 27. Find the fourth.,29
+684,Number Theory,Easy,Find the remainder when 67 is divided by 7.,4
+685,Number Theory,Medium,Find the GCD of 150 and 160.,10
+686,Number Theory,Hard,Find the LCM of 54 and 72.,216
+687,Sequences,Easy,Next arithmetic term: 7 / 12 / 17 / ?,22
+688,Sequences,Medium,Next geometric term: 6 / 48 / 384 / ?,3072
+689,Sequences,Hard,Sum the first 7 arithmetic terms: 6 / 10 / 14 / ...,126
+690,Linear Equation,Easy,4x + (3) = -65,-17
+691,Linear Equation,Medium,7x + (-24) = 60,12
+692,Linear Equation,Hard,18x + (10) = -224,-13
+693,Arithmetic,Easy,3 + 10 = ?,13
+694,Arithmetic,Medium,7 * 13 = ?,91
+695,Arithmetic,Hard,(16 / 8 + 3) * 8 = ?,40
+696,Geometry,Easy,Rectangle sides are 4 and 20. Find its perimeter.,48
+697,Geometry,Medium,Triangle base is 58 and height is 24. Find its area.,696
+698,Geometry,Hard,A trapezoid has parallel sides 21 and 40. Its height is 38. Find its area.,1159
+699,Probability,Easy,A bag has 48 red and 52 blue marbles. What percent chance is one draw red?,48
+700,Probability,Medium,A bag has 8 red and 2 blue marbles. In 30 draws with replacement how many reds are expected?,24
+701,Probability,Hard,Two bags of 10 marbles have 6 and 7 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,42
+702,Statistics,Easy,Find the range of 30 / 20 / 34.,14
+703,Statistics,Medium,Find the mean of 19 / 9 / 14.,14
+704,Statistics,Hard,Four values have mean 7. Three are 5 / 15 / 7. Find the fourth.,1
+705,Number Theory,Easy,Find the remainder when 372 is divided by 13.,8
+706,Number Theory,Medium,Find the GCD of 312 and 338.,26
+707,Number Theory,Hard,Find the LCM of 70 and 80.,560
+708,Sequences,Easy,Next arithmetic term: 9 / 15 / 21 / ?,27
+709,Sequences,Medium,Next geometric term: 12 / 84 / 588 / ?,4116
+710,Sequences,Hard,Sum the first 5 arithmetic terms: 16 / 19 / 22 / ...,110
+711,Linear Equation,Easy,5x + (0) = 50,10
+712,Linear Equation,Medium,7x + (6) = 20,2
+713,Linear Equation,Hard,18x + (-26) = 64,5
+714,Arithmetic,Easy,4 + 18 = ?,22
+715,Arithmetic,Medium,2 * 3 = ?,6
+716,Arithmetic,Hard,(195 / 13 + 5) * 13 = ?,260
+717,Geometry,Easy,Rectangle sides are 24 and 27. Find its perimeter.,102
+718,Geometry,Medium,Triangle base is 48 and height is 17. Find its area.,408
+719,Geometry,Hard,A trapezoid has parallel sides 4 and 13. Its height is 18. Find its area.,153
+720,Probability,Easy,A bag has 69 red and 31 blue marbles. What percent chance is one draw red?,69
+721,Probability,Medium,A bag has 9 red and 1 blue marbles. In 30 draws with replacement how many reds are expected?,27
+722,Probability,Hard,Two bags of 10 marbles have 5 and 8 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,40
+723,Statistics,Easy,Find the range of 30 / 29 / 33.,4
+724,Statistics,Medium,Find the mean of 10 / -2 / 4.,4
+725,Statistics,Hard,Four values have mean 23. Three are 15 / 25 / 23. Find the fourth.,29
+726,Number Theory,Easy,Find the remainder when 56 is divided by 20.,16
+727,Number Theory,Medium,Find the GCD of 68 and 85.,17
+728,Number Theory,Hard,Find the LCM of 234 and 247.,4446
+729,Sequences,Easy,Next arithmetic term: 17 / 23 / 29 / ?,35
+730,Sequences,Medium,Next geometric term: 16 / 112 / 784 / ?,5488
+731,Sequences,Hard,Sum the first 8 arithmetic terms: 10 / 12 / 14 / ...,136
+732,Linear Equation,Easy,3x + (23) = 71,16
+733,Linear Equation,Medium,10x + (-28) = -208,-18
+734,Linear Equation,Hard,19x + (-11) = 46,3
+735,Arithmetic,Easy,12 + 15 = ?,27
+736,Arithmetic,Medium,8 * 16 = ?,128
+737,Arithmetic,Hard,(30 / 3 + 11) * 3 = ?,63
+738,Geometry,Easy,Rectangle sides are 12 and 14. Find its perimeter.,52
+739,Geometry,Medium,Triangle base is 8 and height is 24. Find its area.,96
+740,Geometry,Hard,A trapezoid has parallel sides 13 and 16. Its height is 6. Find its area.,87
+741,Probability,Easy,A bag has 31 red and 69 blue marbles. What percent chance is one draw red?,31
+742,Probability,Medium,A bag has 5 red and 5 blue marbles. In 80 draws with replacement how many reds are expected?,40
+743,Probability,Hard,Two bags of 10 marbles have 1 and 5 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,5
+744,Statistics,Easy,Find the range of 27 / 17 / 30.,13
+745,Statistics,Medium,Find the mean of 35 / 17 / 26.,26
+746,Statistics,Hard,Four values have mean 24. Three are 16 / 27 / 24. Find the fourth.,29
+747,Number Theory,Easy,Find the remainder when 35 is divided by 7.,0
+748,Number Theory,Medium,Find the GCD of 280 and 300.,20
+749,Number Theory,Hard,Find the LCM of 288 and 306.,4896
+750,Sequences,Easy,Next arithmetic term: 18 / 26 / 34 / ?,42
+751,Sequences,Medium,Next geometric term: 8 / 32 / 128 / ?,512
+752,Sequences,Hard,Sum the first 9 arithmetic terms: 18 / 25 / 32 / ...,414
+753,Linear Equation,Medium,10x + (-18) = 62,8
+754,Linear Equation,Hard,19x + (-25) = -120,-5
+755,Arithmetic,Easy,5 + 20 = ?,25
+756,Arithmetic,Medium,3 * 17 = ?,51
+757,Arithmetic,Hard,(180 / 12 + 11) * 12 = ?,312
+758,Geometry,Easy,Rectangle sides are 8 and 29. Find its perimeter.,74
+759,Geometry,Medium,Triangle base is 8 and height is 6. Find its area.,24
+760,Geometry,Hard,A trapezoid has parallel sides 10 and 24. Its height is 28. Find its area.,476
+761,Probability,Easy,A bag has 37 red and 63 blue marbles. What percent chance is one draw red?,37
+762,Probability,Medium,A bag has 9 red and 1 blue marbles. In 50 draws with replacement how many reds are expected?,45
+763,Probability,Hard,Two bags of 10 marbles have 4 and 9 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,36
+764,Statistics,Easy,Find the range of 27 / 25 / 35.,10
+765,Statistics,Medium,Find the mean of 33 / 19 / 26.,26
+766,Statistics,Hard,Four values have mean 5. Three are -3 / 13 / 5. Find the fourth.,5
+767,Number Theory,Easy,Find the remainder when 38 is divided by 14.,10
+768,Number Theory,Medium,Find the GCD of 130 and 156.,26
+769,Number Theory,Hard,Find the LCM of 551 and 580.,11020
+770,Sequences,Easy,Next arithmetic term: 7 / 9 / 11 / ?,13
+771,Sequences,Medium,Next geometric term: 14 / 84 / 504 / ?,3024
+772,Sequences,Hard,Sum the first 6 arithmetic terms: 14 / 19 / 24 / ...,159
+773,Linear Equation,Easy,5x + (7) = -93,-20
+774,Linear Equation,Medium,8x + (23) = 95,9
+775,Linear Equation,Hard,20x + (1) = -179,-9
+776,Arithmetic,Easy,7 + 13 = ?,20
+777,Arithmetic,Medium,10 * 20 = ?,200
+778,Arithmetic,Hard,(255 / 15 + 9) * 15 = ?,390
+779,Geometry,Easy,Rectangle sides are 9 and 28. Find its perimeter.,74
+780,Geometry,Medium,Triangle base is 60 and height is 25. Find its area.,750
+781,Geometry,Hard,A trapezoid has parallel sides 30 and 39. Its height is 18. Find its area.,621
+782,Probability,Easy,A bag has 3 red and 97 blue marbles. What percent chance is one draw red?,3
+783,Probability,Medium,A bag has 4 red and 6 blue marbles. In 50 draws with replacement how many reds are expected?,20
+784,Probability,Hard,Two bags of 10 marbles have 5 and 6 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,30
+785,Statistics,Easy,Find the range of 13 / 11 / 17.,6
+786,Statistics,Medium,Find the mean of 29 / 15 / 22.,22
+787,Statistics,Hard,Four values have mean 16. Three are 8 / 22 / 16. Find the fourth.,18
+788,Number Theory,Easy,Find the remainder when 72 is divided by 11.,6
+789,Number Theory,Medium,Find the GCD of 580 and 609.,29
+790,Number Theory,Hard,Find the LCM of 184 and 207.,1656
+791,Sequences,Easy,Next arithmetic term: 10 / 15 / 20 / ?,25
+792,Sequences,Medium,Next geometric term: 4 / 16 / 64 / ?,256
+793,Sequences,Hard,Sum the first 5 arithmetic terms: 19 / 27 / 35 / ...,175
+794,Linear Equation,Easy,2x + (-6) = 14,10
+795,Linear Equation,Medium,11x + (12) = -208,-20
+796,Linear Equation,Hard,15x + (26) = -274,-20
+797,Arithmetic,Easy,2 + 18 = ?,20
+798,Arithmetic,Medium,2 * 8 = ?,16
+799,Arithmetic,Hard,(195 / 15 + 2) * 15 = ?,225
+800,Geometry,Easy,Rectangle sides are 20 and 24. Find its perimeter.,88
+801,Geometry,Medium,Triangle base is 38 and height is 16. Find its area.,304
+802,Geometry,Hard,A trapezoid has parallel sides 27 and 44. Its height is 34. Find its area.,1207
+803,Probability,Easy,A bag has 4 red and 96 blue marbles. What percent chance is one draw red?,4
+804,Probability,Medium,A bag has 1 red and 9 blue marbles. In 120 draws with replacement how many reds are expected?,12
+805,Probability,Hard,Two bags of 10 marbles have 4 and 5 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,20
+806,Statistics,Easy,Find the range of 30 / 28 / 31.,3
+807,Statistics,Medium,Find the mean of 27 / 25 / 26.,26
+808,Statistics,Hard,Four values have mean 11. Three are 5 / 16 / 11. Find the fourth.,12
+809,Number Theory,Easy,Find the remainder when 82 is divided by 7.,5
+810,Number Theory,Medium,Find the GCD of 156 and 182.,26
+811,Number Theory,Hard,Find the LCM of 50 and 60.,300
+812,Sequences,Easy,Next arithmetic term: 2 / 6 / 10 / ?,14
+813,Sequences,Medium,Next geometric term: 17 / 51 / 153 / ?,459
+814,Sequences,Hard,Sum the first 10 arithmetic terms: 10 / 13 / 16 / ...,235
+815,Linear Equation,Easy,1x + (-30) = -22,8
+816,Linear Equation,Medium,11x + (19) = -168,-17
+817,Linear Equation,Hard,19x + (16) = -3,-1
+818,Arithmetic,Easy,12 + 14 = ?,26
+819,Arithmetic,Medium,16 * 18 = ?,288
+820,Arithmetic,Hard,(176 / 16 + 5) * 16 = ?,256
+821,Geometry,Easy,Rectangle sides are 19 and 27. Find its perimeter.,92
+822,Geometry,Medium,Triangle base is 42 and height is 20. Find its area.,420
+823,Geometry,Hard,A trapezoid has parallel sides 15 and 33. Its height is 36. Find its area.,864
+824,Probability,Easy,A bag has 57 red and 43 blue marbles. What percent chance is one draw red?,57
+825,Probability,Medium,A bag has 6 red and 4 blue marbles. In 40 draws with replacement how many reds are expected?,24
+826,Probability,Hard,Two bags of 10 marbles have 1 and 1 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,1
+827,Statistics,Easy,Find the range of 13 / 6 / 17.,11
+828,Statistics,Medium,Find the mean of 12 / -2 / 5.,5
+829,Statistics,Hard,Four values have mean 30. Three are 23 / 38 / 30. Find the fourth.,29
+830,Number Theory,Easy,Find the remainder when 198 is divided by 9.,0
+831,Number Theory,Medium,Find the GCD of 440 and 462.,22
+832,Number Theory,Hard,Find the LCM of 120 and 128.,1920
+833,Sequences,Easy,Next arithmetic term: 8 / 16 / 24 / ?,32
+834,Sequences,Medium,Next geometric term: 12 / 96 / 768 / ?,6144
+835,Sequences,Hard,Sum the first 13 arithmetic terms: 3 / 11 / 19 / ...,663
+836,Linear Equation,Easy,1x + (-13) = -12,1
+837,Linear Equation,Medium,8x + (-15) = -79,-8
+838,Linear Equation,Hard,16x + (-6) = -6,0
+839,Arithmetic,Easy,3 + 6 = ?,9
+840,Arithmetic,Medium,8 * 11 = ?,88
+841,Arithmetic,Hard,(176 / 11 + 5) * 11 = ?,231
+842,Geometry,Easy,Rectangle sides are 12 and 20. Find its perimeter.,64
+843,Geometry,Medium,Triangle base is 4 and height is 23. Find its area.,46
+844,Geometry,Hard,A trapezoid has parallel sides 6 and 33. Its height is 54. Find its area.,1053
+845,Probability,Easy,A bag has 45 red and 55 blue marbles. What percent chance is one draw red?,45
+846,Probability,Medium,A bag has 2 red and 8 blue marbles. In 110 draws with replacement how many reds are expected?,22
+847,Probability,Hard,Two bags of 10 marbles have 2 and 8 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,16
+848,Statistics,Easy,Find the range of 16 / 9 / 17.,8
+849,Statistics,Medium,Find the mean of 18 / 4 / 11.,11
+850,Statistics,Hard,Four values have mean 22. Three are 19 / 31 / 22. Find the fourth.,16
+851,Number Theory,Easy,Find the remainder when 23 is divided by 2.,1
+852,Number Theory,Medium,Find the GCD of 72 and 96.,24
+853,Number Theory,Hard,Find the LCM of 96 and 108.,864
+854,Sequences,Easy,Next arithmetic term: 13 / 17 / 21 / ?,25
+855,Sequences,Medium,Next geometric term: 14 / 56 / 224 / ?,896
+856,Sequences,Hard,Sum the first 7 arithmetic terms: 5 / 13 / 21 / ...,203
+857,Linear Equation,Easy,2x + (-14) = -46,-16
+858,Linear Equation,Medium,9x + (-18) = 27,5
+859,Linear Equation,Hard,13x + (-2) = 11,1
+860,Arithmetic,Easy,3 + 20 = ?,23
+861,Arithmetic,Medium,2 * 6 = ?,12
+862,Arithmetic,Hard,(143 / 11 + 6) * 11 = ?,209
+863,Geometry,Easy,Rectangle sides are 28 and 28. Find its perimeter.,112
+864,Geometry,Medium,Triangle base is 14 and height is 23. Find its area.,161
+865,Geometry,Hard,A trapezoid has parallel sides 3 and 16. Its height is 26. Find its area.,247
+866,Probability,Easy,A bag has 53 red and 47 blue marbles. What percent chance is one draw red?,53
+867,Probability,Medium,A bag has 1 red and 9 blue marbles. In 100 draws with replacement how many reds are expected?,10
+868,Probability,Hard,Two bags of 10 marbles have 2 and 2 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,4
+869,Statistics,Easy,Find the range of 17 / 7 / 22.,15
+870,Statistics,Medium,Find the mean of 28 / 24 / 26.,26
+871,Statistics,Hard,Four values have mean 27. Three are 26 / 31 / 27. Find the fourth.,24
+872,Number Theory,Easy,Find the remainder when 70 is divided by 12.,10
+873,Number Theory,Medium,Find the GCD of 50 and 55.,5
+874,Number Theory,Hard,Find the LCM of 96 and 102.,1632
+875,Sequences,Easy,Next arithmetic term: 4 / 9 / 14 / ?,19
+876,Sequences,Medium,Next geometric term: 2 / 12 / 72 / ?,432
+877,Sequences,Hard,Sum the first 8 arithmetic terms: 16 / 23 / 30 / ...,324
+878,Linear Equation,Easy,3x + (7) = -50,-19
+879,Linear Equation,Medium,6x + (-2) = -110,-18
+880,Linear Equation,Hard,16x + (12) = -164,-11
+881,Arithmetic,Easy,4 + 12 = ?,16
+882,Arithmetic,Medium,3 * 11 = ?,33
+883,Arithmetic,Hard,(144 / 12 + 8) * 12 = ?,240
+884,Geometry,Easy,Rectangle sides are 4 and 30. Find its perimeter.,68
+885,Geometry,Medium,Triangle base is 34 and height is 9. Find its area.,153
+886,Geometry,Hard,A trapezoid has parallel sides 29 and 58. Its height is 58. Find its area.,2523
+887,Probability,Easy,A bag has 5 red and 95 blue marbles. What percent chance is one draw red?,5
+888,Probability,Medium,A bag has 6 red and 4 blue marbles. In 90 draws with replacement how many reds are expected?,54
+889,Probability,Hard,Two bags of 10 marbles have 5 and 7 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,35
+890,Statistics,Easy,Find the range of 21 / 12 / 23.,11
+891,Statistics,Medium,Find the mean of 10 / 8 / 9.,9
+892,Statistics,Hard,Four values have mean 12. Three are 5 / 15 / 12. Find the fourth.,16
+893,Number Theory,Easy,Find the remainder when 14 is divided by 6.,2
+894,Number Theory,Medium,Find the GCD of 435 and 464.,29
+895,Number Theory,Hard,Find the LCM of 16 and 24.,48
+896,Sequences,Easy,Next arithmetic term: 17 / 22 / 27 / ?,32
+897,Sequences,Medium,Next geometric term: 3 / 6 / 12 / ?,24
+898,Sequences,Hard,Sum the first 11 arithmetic terms: 4 / 8 / 12 / ...,264
+899,Linear Equation,Easy,5x + (-2) = 78,16
+900,Linear Equation,Medium,6x + (-5) = 85,15
+901,Linear Equation,Hard,16x + (30) = -146,-11
+902,Arithmetic,Easy,11 + 16 = ?,27
+903,Arithmetic,Medium,7 * 10 = ?,70
+904,Arithmetic,Hard,(136 / 8 + 9) * 8 = ?,208
+905,Geometry,Easy,Rectangle sides are 23 and 29. Find its perimeter.,104
+906,Geometry,Medium,Triangle base is 6 and height is 7. Find its area.,21
+907,Geometry,Hard,A trapezoid has parallel sides 12 and 28. Its height is 32. Find its area.,640
+908,Probability,Easy,A bag has 38 red and 62 blue marbles. What percent chance is one draw red?,38
+909,Probability,Medium,A bag has 3 red and 7 blue marbles. In 20 draws with replacement how many reds are expected?,6
+910,Probability,Hard,Two bags of 10 marbles have 7 and 7 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,49
+911,Statistics,Easy,Find the range of 7 / 4 / 10.,6
+912,Statistics,Medium,Find the mean of 30 / 10 / 20.,20
+913,Statistics,Hard,Four values have mean 24. Three are 21 / 29 / 24. Find the fourth.,22
+914,Number Theory,Easy,Find the remainder when 182 is divided by 10.,2
+915,Number Theory,Medium,Find the GCD of 156 and 169.,13
+916,Number Theory,Hard,Find the LCM of 38 and 57.,114
+917,Sequences,Easy,Next arithmetic term: 16 / 20 / 24 / ?,28
+918,Sequences,Medium,Next geometric term: 2 / 8 / 32 / ?,128
+919,Sequences,Hard,Sum the first 13 arithmetic terms: 10 / 18 / 26 / ...,754
+920,Linear Equation,Easy,2x + (-14) = -4,5
+921,Linear Equation,Medium,12x + (-24) = -252,-19
+922,Linear Equation,Hard,19x + (-12) = -202,-10
+923,Arithmetic,Easy,10 + 11 = ?,21
+924,Arithmetic,Medium,15 * 16 = ?,240
+925,Arithmetic,Hard,(156 / 12 + 2) * 12 = ?,180
+926,Geometry,Easy,Rectangle sides are 4 and 26. Find its perimeter.,60
+927,Geometry,Medium,Triangle base is 50 and height is 27. Find its area.,675
+928,Geometry,Hard,A trapezoid has parallel sides 23 and 47. Its height is 48. Find its area.,1680
+929,Probability,Easy,A bag has 88 red and 12 blue marbles. What percent chance is one draw red?,88
+930,Probability,Medium,A bag has 8 red and 2 blue marbles. In 60 draws with replacement how many reds are expected?,48
+931,Probability,Hard,Two bags of 10 marbles have 2 and 7 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,14
+932,Statistics,Easy,Find the range of 14 / 7 / 19.,12
+933,Statistics,Medium,Find the mean of 28 / 20 / 24.,24
+934,Statistics,Hard,Four values have mean 9. Three are 8 / 17 / 9. Find the fourth.,2
+935,Number Theory,Easy,Find the remainder when 340 is divided by 15.,10
+936,Number Theory,Medium,Find the GCD of 42 and 56.,14
+937,Number Theory,Hard,Find the LCM of 304 and 320.,6080
+938,Sequences,Easy,Next arithmetic term: 16 / 18 / 20 / ?,22
+939,Sequences,Medium,Next geometric term: 9 / 72 / 576 / ?,4608
+940,Sequences,Hard,Sum the first 11 arithmetic terms: 2 / 9 / 16 / ...,407
+941,Linear Equation,Easy,3x + (-30) = -60,-10
+942,Linear Equation,Medium,11x + (-21) = -153,-12
+943,Linear Equation,Hard,17x + (-2) = -36,-2
+944,Arithmetic,Easy,9 + 12 = ?,21
+945,Arithmetic,Medium,4 * 7 = ?,28
+946,Arithmetic,Hard,(36 / 3 + 2) * 3 = ?,42
+947,Geometry,Easy,Rectangle sides are 13 and 18. Find its perimeter.,62
+948,Geometry,Medium,Triangle base is 50 and height is 26. Find its area.,650
+949,Geometry,Hard,A trapezoid has parallel sides 27 and 47. Its height is 40. Find its area.,1480
+950,Probability,Easy,A bag has 30 red and 70 blue marbles. What percent chance is one draw red?,30
+951,Probability,Medium,A bag has 4 red and 6 blue marbles. In 40 draws with replacement how many reds are expected?,16
+952,Probability,Hard,Two bags of 10 marbles have 3 and 9 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,27
+953,Statistics,Easy,Find the range of 30 / 21 / 39.,18
+954,Statistics,Medium,Find the mean of 15 / -3 / 6.,6
+955,Statistics,Hard,Four values have mean 26. Three are 24 / 30 / 26. Find the fourth.,24
+956,Number Theory,Easy,Find the remainder when 384 is divided by 13.,7
+957,Number Theory,Medium,Find the GCD of 221 and 238.,17
+958,Number Theory,Hard,Find the LCM of 30 and 40.,120
+959,Sequences,Easy,Next arithmetic term: 9 / 12 / 15 / ?,18
+960,Sequences,Medium,Next geometric term: 8 / 16 / 32 / ?,64
+961,Sequences,Hard,Sum the first 11 arithmetic terms: 17 / 21 / 25 / ...,407
+962,Linear Equation,Easy,5x + (-28) = 47,15
+963,Linear Equation,Medium,7x + (23) = -89,-16
+964,Linear Equation,Hard,19x + (-6) = 298,16
+965,Arithmetic,Easy,5 + 14 = ?,19
+966,Arithmetic,Medium,6 * 20 = ?,120
+967,Arithmetic,Hard,(54 / 3 + 3) * 3 = ?,63
+968,Geometry,Easy,Rectangle sides are 17 and 28. Find its perimeter.,90
+969,Geometry,Medium,Triangle base is 4 and height is 28. Find its area.,56
+970,Geometry,Hard,A trapezoid has parallel sides 9 and 17. Its height is 16. Find its area.,208
+971,Probability,Easy,A bag has 12 red and 88 blue marbles. What percent chance is one draw red?,12
+972,Probability,Medium,A bag has 5 red and 5 blue marbles. In 70 draws with replacement how many reds are expected?,35
+973,Probability,Hard,Two bags of 10 marbles have 4 and 8 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,32
+974,Statistics,Easy,Find the range of 23 / 17 / 29.,12
+975,Statistics,Medium,Find the mean of 22 / 16 / 19.,19
+976,Statistics,Hard,Four values have mean 4. Three are -6 / 5 / 4. Find the fourth.,13
+977,Number Theory,Easy,Find the remainder when 65 is divided by 20.,5
+978,Number Theory,Medium,Find the GCD of 108 and 117.,9
+979,Number Theory,Hard,Find the LCM of 156 and 168.,2184
+980,Sequences,Easy,Next arithmetic term: 14 / 18 / 22 / ?,26
+981,Sequences,Medium,Next geometric term: 11 / 33 / 99 / ?,297
+982,Sequences,Hard,Sum the first 15 arithmetic terms: 3 / 7 / 11 / ...,465
+983,Linear Equation,Easy,4x + (-6) = 46,13
+984,Linear Equation,Medium,9x + (15) = -138,-17
+985,Linear Equation,Hard,19x + (13) = 374,19
+986,Arithmetic,Easy,17 + 18 = ?,35
+987,Arithmetic,Medium,6 * 9 = ?,54
+988,Arithmetic,Hard,(216 / 12 + 7) * 12 = ?,300
+989,Geometry,Easy,Rectangle sides are 2 and 24. Find its perimeter.,52
+990,Geometry,Medium,Triangle base is 16 and height is 6. Find its area.,48
+991,Geometry,Hard,A trapezoid has parallel sides 24 and 46. Its height is 44. Find its area.,1540
+992,Probability,Easy,A bag has 50 red and 50 blue marbles. What percent chance is one draw red?,50
+993,Probability,Medium,A bag has 7 red and 3 blue marbles. In 110 draws with replacement how many reds are expected?,77
+994,Probability,Hard,Two bags of 10 marbles have 2 and 9 red marbles respectively. What is the percent chance of drawing red from both bags in one draw per bag?,18
+995,Statistics,Easy,Find the range of 30 / 24 / 37.,13
+996,Statistics,Medium,Find the mean of 21 / 13 / 17.,17
+997,Statistics,Hard,Four values have mean 27. Three are 26 / 32 / 27. Find the fourth.,23
+998,Number Theory,Easy,Find the remainder when 101 is divided by 4.,1
+999,Number Theory,Medium,Find the GCD of 77 and 88.,11

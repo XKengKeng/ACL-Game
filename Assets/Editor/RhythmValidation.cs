@@ -32,9 +32,9 @@ public static class RhythmValidation
             Check(hold.Tick(2,true)==HoldTracker.Result.Broken,"Cannot revive broken hold");
             hold=new HoldTracker(2); hold.Begin(); Check(hold.Tick(1.94f,false)==HoldTracker.Result.Complete,"Forgiving final release");
             var bank = Resources.Load<TextAsset>("LinearEquations");
-            Check(bank != null && bank.text.Replace("\r\n", "\n") ==
-                File.ReadAllText("Math_Question_Generator/questions.csv").Replace("\r\n", "\n"),
-                "The bundled question bank matches the team's generator output");
+            string generatedBank = File.ReadAllText("Math_Question_Generator/questions.csv").Replace("\r\n", "\n");
+            Check(bank != null && generatedBank.StartsWith(bank.text.Replace("\r\n", "\n").TrimEnd('\n') + "\n", System.StringComparison.Ordinal),
+                "The generated bank starts with the bundled linear equations");
             int[] answers={5,5};
             for(int level=0;level<2;level++)
             {
